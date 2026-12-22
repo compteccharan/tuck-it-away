@@ -1,0 +1,13 @@
+# What is this project ?
+
+My downloads folder always turns into a mini garbage dump of random pdf's , installer exe's, screenshots, zip / rar archive files and duplicates like `unit2(1).pdf notes. Everything ends up scattered, and trying to find anything with Windows's sloppy search takes forever.
+
+## Thats why I am making;
+
+A Python CLI tool that sorts files into proper folders by extension, handles real duplicates verifying the size of file content and types ( I am yet to figure out what else can be used to identify file like maybe its metadata ?) , lets me have a preview of the sorted changes before it actually applies it to my files and undo things with smth like stored sessions. I didnt want to use a sketchy or run dangerous commands and frick my pc so I plan to do this in linux virtual box or I plan to use WSL ( I am yet to learn how that works ) and also prevent unwanted modifications to my important original files. The whole point is to keep it safe, customizable and easy to use for anyone ( tho i wonder how CLI is easy for non programmers like my friends )
+
+## PS:
+
+- I dont plan to keep this unstructured mess of a readme , it was me pouring my thoughts out to make a problem definition / statement of sorts. 
+
+- I plan to make GUI and stuff , but yet to learn specifically how to do the tinkter module i found in python :0 rooting for some tolerable ui
