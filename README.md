@@ -11,3 +11,10 @@ A Python CLI tool that sorts files into proper folders by extension, handles rea
 - I dont plan to keep this unstructured mess of a readme , it was me pouring my thoughts out to make a problem definition / statement of sorts. 
 
 - I plan to make GUI and stuff , but yet to learn specifically how to do the tinkter module i found in python :0 rooting for some tolerable ui
+
+## LOGS:
+
+- Created a venv virtual environment and learnt how useful it is to keep global python installations and configurations safe and test in the virtual python environment by installing packages scoped to it.
+
+- Gonna learn pathlib module by realpython.com :0 https://realpython.com/python-pathlib/
+I suffered as it was a real hassle to work with paths and i am gonna learn it right way and save me some headache lol
