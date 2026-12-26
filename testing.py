@@ -126,4 +126,40 @@ for k in extension_dictionary.keys():
         print(j,end ="\n")
 
 #now uh let me try to put them in a folder , but i need to make a folder for the name of the extension and move them based on the paths i have stored in my dictionary ig 
+#since i have this dictionary i need to have a folder for each logical extension in them and learn to move files
 
+#moving a file test!
+#figured out its much cleaner to use shutil instead of pathlib's replace so i am gonna brb after learning shutil "move"
+
+#i have to remove the dot from this extension cuz rn it print .png so i plan to use a split or smth like strip ?
+print(ext.replace(".",""), len(ext), ext)  # these remove the dot but just temproary so i have to store it back or use a new variable
+print(ext.lstrip("."), len(ext), ext)
+
+for ext,name in extension_dictionary.items():
+    print(ext.replace(".",""), name) 
+
+#making a test file and moving it to test directory 
+# ext="txt"
+# move_to_test = Path.cwd() / "text_files"
+# move_to_test.mkdir(exist_ok=True) 
+# shutil.move("test.txt", move_to_test / "test.txt")
+#it errors if the folder already exists so uh i need to ensure it wont keep making folder if it exists 
+
+#soln was to pass exist_ok=True which skips if dir exists
+move_to_test = Path.cwd() / "text_files"
+for ext, path_as_string in extension_dictionary.items():
+    collide=0
+    for path in path_as_string:
+        dest= move_to_test / path.name
+        print(dest)
+        while dest.exists():
+            print('file already exists') # i can filter out the error case now to rename it 
+            collide +=1
+            new_path=str(path.stem) + f"({collide})" + str(path.suffix)
+            shutil.move(path,move_to_test / new_path)
+        else:
+            shutil.move(path,dest)  #i pass source as the filename.ext and destination as folder so move_to_test variable 
+    #error-  looks like just paths aint enoough i need to give the filename.ext also
+
+#i made it work but it crashes when more than 1 file with same name exists so i gotta do what i have to ( in future i plan to try like if everything like creation date , bytes sizes , names , everything matches and they are copies we allow replace)
+# i think i will do rename to (1) (2) and so on ig for now ( done )
