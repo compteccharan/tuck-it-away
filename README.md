@@ -20,3 +20,7 @@ A Python CLI tool that sorts files into proper folders by extension, handles rea
 I suffered as it was a real hassle to work with paths and i am gonna learn it right way and save me some headache lol
 
 - (24/12/26) for today I plan to make use of a downloads folder that has ~10 files from my real download folder, navigate to it , open files and able to detect extensions and save their names to a list or something.
+
+- (25/12/26) Merry Christmas , I didn't do anythin
+
+- (26/12/26) since i got the paths into a single dictionary with list for values , i am gonna try to make folder with the extension as base and give name like for .png and .jpeg/jpg like Pictures and stuff and move the paths in the list to the new Location. ( wondering if i can use commands like terminal ones from python or if i have python modules to let me do that part)
