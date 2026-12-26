@@ -14,7 +14,9 @@ A Python CLI tool that sorts files into proper folders by extension, handles rea
 
 ## LOGS:
 
-- Created a venv virtual environment and learnt how useful it is to keep global python installations and configurations safe and test in the virtual python environment by installing packages scoped to it.
+- (23/12/26) Created a venv virtual environment and learnt how useful it is to keep global python installations and configurations safe and test in the virtual python environment by installing packages scoped to it.
 
-- Gonna learn pathlib module by realpython.com :0 https://realpython.com/python-pathlib/
+- (23/12/26) Gonna learn pathlib module by realpython.com :0 https://realpython.com/python-pathlib/
 I suffered as it was a real hassle to work with paths and i am gonna learn it right way and save me some headache lol
+
+- (24/12/26) for today I plan to make use of a downloads folder that has ~10 files from my real download folder, navigate to it , open files and able to detect extensions and save their names to a list or something.
