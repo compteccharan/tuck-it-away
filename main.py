@@ -1,9 +1,11 @@
 from pathlib import Path
 import argparse
+import shutil
 import sys
 
 class Sorter:
-    def listfiles(path,extension_dictionary):
+    @staticmethod
+    def sortfiles(path,extension_dictionary):
         count1=1
         for fp2 in path.iterdir():
             if fp2.is_file():
@@ -21,18 +23,30 @@ class Sorter:
                     if fp3.is_file(): 
                         print( " from folder" ,fp3.name, fp3.suffix , fp3.stem)
                     # to the existing code i am gonna try to add if condition to put them in folders of their extensions ig or a for loop modification
-                    ext=fp3.suffix.lower()
-                    if ext in extension_dictionary.keys():
-                        extension_dictionary[ext].append(fp3)
-                    else:
-                        extension_dictionary[ext]=[fp3]
-        for k in extension_dictionary.keys():
-            for j in extension_dictionary[k]:
-                print(j,end ="\n")
+                        ext=fp3.suffix.lower()
+                        if ext in extension_dictionary.keys():
+                            extension_dictionary[ext].append(fp3)
+                        else:
+                            extension_dictionary[ext]=[fp3]
+        for ext, path_as_string in extension_dictionary.items():    
+            move_to_test = path / (ext.lstrip(".") or "other")
+            move_to_test.mkdir(exist_ok=True)
+            for file_path in path_as_string:
+                collide=0
+                if file_path.parent == move_to_test:
+                    continue # now i can skip the files that are already in sorted folder ;)
+                dest= move_to_test / file_path.name
+                print(dest)
+                while dest.exists():
+                    print('file already exists') # i can filter out the error case now to rename it 
+                    collide +=1
+                    new_path=file_path.stem + f"({collide})" + file_path.suffix
+                    dest=move_to_test / new_path
+                shutil.move(file_path, dest)
 
 class Main:
     print("Main class")
     path=sys.argv[1]
     extension_dictionary={}
-    Sorter.listfiles(Path(path),extension_dictionary)
+    Sorter.sortfiles(Path(path),extension_dictionary)
     #run the sorter method, idk how objects work but i think i can call it with the class name

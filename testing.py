@@ -55,14 +55,14 @@ import shutil
 #accessing temproary downloads folder
 
 downloads= Path.home() / "Documents/downloads"
-# navigation to sandbox downloads folder and checking it exists is successfull
-print(downloads)
-print(downloads.exists())
+# # navigation to sandbox downloads folder and checking it exists is successfull
+# print(downloads)
+# print(downloads.exists())
 
-#now i identify the types of file extensions that live inside it
+# #now i identify the types of file extensions that live inside it
 
-for fp1 in downloads.glob("*.png"): # so now i have printed all the .png ending files
-    print(fp1)
+# for fp1 in downloads.glob("*.png"): # so now i have printed all the .png ending files
+#     print(fp1)
 
 # i can do this loop over and over to get all types of extensions but its waste of time 
 # #how can i find just the .extensions that really exist in the folder so I can save time hmm ( time to read )
@@ -132,11 +132,11 @@ for k in extension_dictionary.keys():
 #figured out its much cleaner to use shutil instead of pathlib's replace so i am gonna brb after learning shutil "move"
 
 #i have to remove the dot from this extension cuz rn it print .png so i plan to use a split or smth like strip ?
-print(ext.replace(".",""), len(ext), ext)  # these remove the dot but just temproary so i have to store it back or use a new variable
-print(ext.lstrip("."), len(ext), ext)
+# print(ext.replace(".",""), len(ext), ext)  # these remove the dot but just temproary so i have to store it back or use a new variable
+# print(ext.lstrip("."), len(ext), ext)
 
-for ext,name in extension_dictionary.items():
-    print(ext.replace(".",""), name) 
+# for ext,name in extension_dictionary.items():
+#     print(ext.replace(".",""), name) 
 
 #making a test file and moving it to test directory 
 # ext="txt"
@@ -146,20 +146,44 @@ for ext,name in extension_dictionary.items():
 #it errors if the folder already exists so uh i need to ensure it wont keep making folder if it exists 
 
 #soln was to pass exist_ok=True which skips if dir exists
-move_to_test = Path.cwd() / "text_files"
-for ext, path_as_string in extension_dictionary.items():
-    collide=0
+# for ext, path_as_string in extension_dictionary.items():    
+#     move_to_test = Path.cwd() / ext.lstrip(".")
+#     move_to_test.mkdir(exist_ok=True)
+#     for path in path_as_string:
+#         collide=0
+#         dest= move_to_test / path.name
+#         print(dest)
+#         while dest.exists():
+#             print('file already exists') # i can filter out the error case now to rename it 
+#             collide +=1
+#             new_path=path.stem + f"({collide})" + path.suffix
+#             dest=move_to_test / new_path
+#         shutil.move(path,dest)  #i pass source as the filename.ext and destination as folder so move_to_test variable 
+    #error-  looks like just paths aint enoough i need to give the filename.ext also
+
+#i made it work but it crashes when more than 1 file with same name exists so i gotta do what i have to ( in future i plan to try like if everything like creation date , bytes sizes , names , everything matches and they are copies we allow replace)
+# i think i will do rename to (1) (2) and so on ig for now ( done )
+
+#the sorting works fine but i just ran it like 3 times and it keep making new folders inside the folders like /png/png/png lmao
+#so how do i save the state of a folder 'saying like I am sorted' or smth to my app until a new file is added and it changes the structure
+# I was thinkin of a file like status.txt where i write smth like "True" so the file reads and executes only if False , but who will update the false status and uhh who will make sure when i try to sort again it doesnt make subfolder of same category ....
+
+# i guess this is what i will fix for the night of 27/12
+
+# i am trying to check like if a file already is in a folder like png , txt or smth we dont touch it 
+
+for ext, path_as_string in extension_dictionary.items():    
+    move_to_test = Path.cwd() / ext.lstrip(".")
+    move_to_test.mkdir(exist_ok=True)
     for path in path_as_string:
+        collide=0
+        if path.parent == move_to_test:
+            continue
         dest= move_to_test / path.name
         print(dest)
         while dest.exists():
             print('file already exists') # i can filter out the error case now to rename it 
             collide +=1
-            new_path=str(path.stem) + f"({collide})" + str(path.suffix)
-            shutil.move(path,move_to_test / new_path)
-        else:
-            shutil.move(path,dest)  #i pass source as the filename.ext and destination as folder so move_to_test variable 
-    #error-  looks like just paths aint enoough i need to give the filename.ext also
-
-#i made it work but it crashes when more than 1 file with same name exists so i gotta do what i have to ( in future i plan to try like if everything like creation date , bytes sizes , names , everything matches and they are copies we allow replace)
-# i think i will do rename to (1) (2) and so on ig for now ( done )
+            new_path=path.stem + f"({collide})" + path.suffix
+            dest=move_to_test / new_path
+        shutil.move(path,dest)

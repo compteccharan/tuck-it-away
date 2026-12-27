@@ -24,3 +24,5 @@ I suffered as it was a real hassle to work with paths and i am gonna learn it ri
 - (25/12/26) Merry Christmas , I didn't do anythin
 
 - (26/12/26) since i got the paths into a single dictionary with list for values , i am gonna try to make folder with the extension as base and give name like for .png and .jpeg/jpg like Pictures and stuff and move the paths in the list to the new Location. ( wondering if i can use commands like terminal ones from python or if i have python modules to let me do that part)
+
+- (27/12/26) i had settled with shutil for moving and handled rename for name collision and ensured folder name collision wont happen but now it makes folders inside folder when i execute the script more than once so i have to prevent that today and make sure the sorter only works if smth is out of place and for future me i want it to only sort the new files after the sorting date (idk how lol)
