@@ -55,6 +55,24 @@ python main.py --help
 - only sort new files added after the last run (still figuring out how to save state lol)
 - a tkinter GUI :0 rooting for some tolerable ui
 
+## PICTURES:
+
+![](images/image1.png)
+
+![](images/image2.png)
+
+![](images/image3.png)
+
+![](images/image4.png)
+
+![](images/image5.png)
+
+![](images/image6.png)
+
+![](images/image7.png)
+
+![](images/image8.png)
+
 ## LOGS:
 
 - (23/12/26) Created a venv virtual environment and learnt how useful it is to keep global python installations and configurations safe and test in the virtual python environment by installing packages scoped to it.
