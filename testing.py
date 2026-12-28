@@ -172,18 +172,25 @@ for k in extension_dictionary.keys():
 
 # i am trying to check like if a file already is in a folder like png , txt or smth we dont touch it 
 
-for ext, path_as_string in extension_dictionary.items():    
-    move_to_test = Path.cwd() / ext.lstrip(".")
-    move_to_test.mkdir(exist_ok=True)
-    for path in path_as_string:
-        collide=0
-        if path.parent == move_to_test:
-            continue
-        dest= move_to_test / path.name
-        print(dest)
-        while dest.exists():
-            print('file already exists') # i can filter out the error case now to rename it 
-            collide +=1
-            new_path=path.stem + f"({collide})" + path.suffix
-            dest=move_to_test / new_path
-        shutil.move(path,dest)
+# for ext, path_as_string in extension_dictionary.items():    
+#     move_to_test = Path.cwd() / ext.lstrip(".")
+#     move_to_test.mkdir(exist_ok=True)
+#     for path in path_as_string:
+#         collide=0
+#         if path.parent == move_to_test:
+#             continue
+#         dest= move_to_test / path.name
+#         print(dest)
+#         while dest.exists():
+#             print('file already exists') # i can filter out the error case now to rename it 
+#             collide +=1
+#             new_path=path.stem + f"({collide})" + path.suffix
+#             dest=move_to_test / new_path
+#         shutil.move(path,dest)
+
+parser= argparse.ArgumentParser(prog="testing",description="this script takes 1 argument 'path' and sorts all the files of a parent folder into subfolders of their appropriate extensions like png, txt , and mp3.")
+parser.add_argument("path",help="what directory u want to sort")
+parser.add_argument("--p", action="store_true",help="enter a proper path for windows lol")
+
+args=parser.parse_args()
+print(args)
