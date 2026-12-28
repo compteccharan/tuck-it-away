@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tuck-it-away"
+version = "0.1.0"
+description = "A Python CLI that sorts messy folders by extension with a colored tree preview"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Charan" }]
+
+[project.scripts]
+tuck-it-away = "tuck_it_away.main:main"
+[tool.setuptools.packages.find]
+include = ["tuck_it_away*"]

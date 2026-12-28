@@ -62,7 +62,7 @@ class Sorter:
         else:
             print("\033[1;38;5;209m"+"Sorting Completed !!"+"\033[0m")
 
-class Main:
+def main():
     parser= argparse.ArgumentParser(prog="testing",description="this script takes 1 argument 'path' and sorts all the files of a parent folder into subfolders of their appropriate extensions like png, txt , and mp3.")
     parser.add_argument("path",help="what directory u want to sort - enter the full path liek C:/Users/....") #breaks when i tried to enter relative path like downloads when lauching from subfolder or  parent folder... (idk how to fix so later !)
     parser.add_argument("--p", action="store_true",help="enter a proper path for windows lol") 
@@ -77,3 +77,6 @@ class Main:
     extension_dictionary={}
     Sorter.sortfiles(Path(path),extension_dictionary,preview) # aditionally passing the preview so i can control the changes
     #run the sorter method, idk how objects work but i think i can call it with the class name
+
+if __name__ == "__main__":
+    main()
