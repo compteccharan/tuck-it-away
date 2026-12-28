@@ -31,7 +31,7 @@ class Sorter:
         for ext, path_as_string in extension_dictionary.items():    
             move_to_test = path / (ext.lstrip(".") or "other")
             if preview:
-                print("Dir: "+move_to_test.name + "/") # code to just show
+                printed=False
             else:    
                 move_to_test.mkdir(exist_ok=True)  # makes directory
             for file_path in path_as_string:
@@ -39,6 +39,9 @@ class Sorter:
                 if file_path.parent == move_to_test:
                     #print("ignored- already sorted")
                     continue # now i can skip the files that are already in sorted folder ;)
+                if preview and not printed:
+                    print("Dir: "+move_to_test.name + "/") # code to just directories that are only to be sorted .
+                    printed=True
                 dest= move_to_test / file_path.name
                 while dest.exists():
                     print('file already exists') # i can filter out the error case now to rename it 
