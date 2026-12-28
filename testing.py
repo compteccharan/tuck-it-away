@@ -194,3 +194,13 @@ parser.add_argument("--p", action="store_true",help="enter a proper path for win
 
 args=parser.parse_args()
 print(args)
+
+#testing ansi color code thingy - suggestion from renan :0
+
+print("\033[36m"+"Hi This is a test of color in terminal"+"\033[0m") #thats so cool 
+
+#i am gonna save the color codes in a var since its a string technically
+Dir_Color= "\033[36m"
+End_Color= "\033[0m"
+
+print(Dir_Color + "This uses the ansi color codes that i save in variables" + End_Color) #gorgeous 

@@ -6,6 +6,10 @@ import sys
 class Sorter:
     @staticmethod
     def sortfiles(path,extension_dictionary,preview):
+        Dir_Color= "\033[1;38;5;108m"
+        File_Color= "\033[38;5;223m"
+        End_Color= "\033[0m"
+        Line_Color= "\033[38;5;240m"
         count1=1
         for fp2 in path.iterdir():
             if fp2.is_file():
@@ -40,7 +44,8 @@ class Sorter:
                     #print("ignored- already sorted")
                     continue # now i can skip the files that are already in sorted folder ;)
                 if preview and not printed:
-                    print("Dir: "+move_to_test.name + "/") # code to just directories that are only to be sorted .
+                    #adding color to make it poppppp - thinking of purple
+                    print(Dir_Color+move_to_test.name + "/" + End_Color) # code to just directories that are only to be sorted .
                     printed=True
                 dest= move_to_test / file_path.name
                 while dest.exists():
@@ -49,9 +54,13 @@ class Sorter:
                     new_path=file_path.stem + f"({collide})" + file_path.suffix
                     dest=move_to_test / new_path
                 if preview:
-                    print("|--"+dest.name) # code to just show how it looks
+                    print(Line_Color+"|--"+End_Color+" " + File_Color +dest.name+ End_Color) # code to just show how it looks
                 else:
                     shutil.move(file_path, dest) #moves file
+        if preview:
+            print("\033[1;38;5;209m"+"Potential Changes displayed successfully"+"\033[0m")
+        else:
+            print("\033[1;38;5;209m"+"Sorting Completed !!"+"\033[0m")
 
 class Main:
     parser= argparse.ArgumentParser(prog="testing",description="this script takes 1 argument 'path' and sorts all the files of a parent folder into subfolders of their appropriate extensions like png, txt , and mp3.")
@@ -62,9 +71,9 @@ class Main:
     args=parser.parse_args() #i am extracting the arguments out of the passed one since i got Namespace wierdo instead of clean path
     path=args.path # i am taking just the clean path as string using the . operation here now cuz of that error
     preview= args.preview #store a boolean value to decide if the user just wanna see the changes or perform the changes
-    print(preview)
-    print(path)
-    print("Yokoso ! Welcome to the amazing one in a lifetime filesorter with no going back :)")
+    #print(preview)
+    #print(path)
+    print("\033[1;38;5;214m"+"Yokoso ! Welcome to the amazing one in a lifetime filesorter with no going back :)\n"+"\033[0m")
     extension_dictionary={}
     Sorter.sortfiles(Path(path),extension_dictionary,preview) # aditionally passing the preview so i can control the changes
     #run the sorter method, idk how objects work but i think i can call it with the class name
