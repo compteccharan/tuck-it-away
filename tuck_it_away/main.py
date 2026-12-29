@@ -63,7 +63,7 @@ class Sorter:
             print("\033[1;38;5;209m"+"Sorting Completed !!"+"\033[0m")
 
 def main():
-    parser= argparse.ArgumentParser(prog="testing",description="this script takes 1 argument 'path' and sorts all the files of a parent folder into subfolders of their appropriate extensions like png, txt , and mp3.")
+    parser= argparse.ArgumentParser(prog="tuck-it-away",description="this script takes 1 argument 'path' and sorts all the files of a parent folder into subfolders of their appropriate extensions like png, txt , and mp3.")
     parser.add_argument("path",help="what directory u want to sort - enter the full path liek C:/Users/....") #breaks when i tried to enter relative path like downloads when lauching from subfolder or  parent folder... (idk how to fix so later !)
     parser.add_argument("--p", action="store_true",help="enter a proper path for windows lol") 
     parser.add_argument("--preview", action="store_true",help=" just check how things will change without doing the actual sorting") # plan to give users a preview of how they get stored after sorting before the changes are actually done (yet to research how to make a follow up to execute the sorting if the user feels the preview is acceptable _0)
