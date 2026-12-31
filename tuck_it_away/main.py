@@ -2,10 +2,11 @@ from pathlib import Path
 import argparse
 import shutil
 import sys
+import json
 
 class Sorter:
     @staticmethod
-    def sortfiles(path,extension_dictionary,preview,deep):
+    def sortfiles(path,extension_dictionary,preview,deep,backup):
         Dir_Color= "\033[1;38;5;108m"
         File_Color= "\033[38;5;223m"
         End_Color= "\033[0m"
@@ -21,7 +22,6 @@ class Sorter:
                 try:
                     for fp3 in fp2.iterdir():
                         if fp3.is_file(): 
-                            #print( " from folder" ,fp3.name, fp3.suffix , fp3.stem)
                         # to the existing code i am gonna try to add if condition to put them in folders of their extensions ig or a for loop modification
                             ext=fp3.suffix.lower()
                             if ext in extension_dictionary.keys():
@@ -53,6 +53,9 @@ class Sorter:
                 if preview:
                     print(Line_Color+"|--"+End_Color+" " + File_Color +dest.name+ End_Color) # code to just show how it looks
                 else:
+                    print("from path" ,file_path)
+                    print("to path" , dest)
+                    backup.append({"old":str(file_path),"new":str(dest)})
                     shutil.move(file_path, dest) #moves file
         if preview:
             print("\033[1;38;5;209m"+"Potential Changes displayed successfully"+"\033[0m")
@@ -75,7 +78,8 @@ def main():
     if Path(path).is_dir():
         print("\033[1;38;5;214m"+"Yokoso ! Welcome to the amazing one in a lifetime filesorter with no going back :)\n"+"\033[0m")
         extension_dictionary={}
-        Sorter.sortfiles(Path(path),extension_dictionary,preview,deep) # aditionally passing the preview so i can control the changes
+        backup=[]
+        Sorter.sortfiles(Path(path),extension_dictionary,preview,deep,backup) # aditionally passing the preview so i can control the changes
     else:
         print("\033[1;38;5;209m"+"Enter a proper path"+"\033[0m")
         sys.exit(1) #i am closin it without a good path , nothing goin in 
