@@ -99,6 +99,14 @@ python tuck_it_away/main.py C:/Users/yourname/Documents/test-downloads --preview
 
 ![](images/image8.png)
 
+![](images/image9.png)
+
+![](images/image10.png)
+
+![](images/image11.png)
+
+![](images/image12.png)
+
 ## LOGS:
 
 - (23/12/26) Created a venv virtual environment and learnt how useful it is to keep global python installations and configurations safe and test in the virtual python environment by installing packages scoped to it.
@@ -113,5 +121,6 @@ python tuck_it_away/main.py C:/Users/yourname/Documents/test-downloads --preview
 - (30/12/26) started undo. every move now gets noted down as old path / new path in a list so i can reverse it later
 - (31/12/26) saved that list to changes.json and got undo working. the log kept sorting itself into a json/ folder (changes(1) to changes(4) piled up lol), one missing file stopped the whole undo, and undo could run twice. fixed all 3. also learnt json writes \\ for every \ in paths
 - (01/01/27) happy new year :0 empty sorts dont overwrite the undo log anymore, tried append mode for undo history and it glued two lists together so thats a future me problem. now it also skips half downloaded files
+- (01/01/27) undo now cleans up the empty folders it left behind. first try it stored file paths instead of folders so it tried deleting the png folder again after it was already gone and crashed into the wrong error message lol. also made it survive a broken changes.json.
 
 - I have discontinued testing.py and every code is written in main.py cuz its becoming an hassle to write and test in testing.py and then copying the final error free and motive accomplished version from testing.py to main.py and then modifying to fit variables in main.py and its structure. It was useful at v1 ship but v2 ship is a bit difficult when i have to write 2 logics b2b.

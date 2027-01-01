@@ -54,14 +54,17 @@ class Sorter:
                 if preview:
                     print(Line_Color+"|--"+End_Color+" " + File_Color +dest.name+ End_Color) # code to just show how it looks
                 else:
-                    print("from path" ,file_path)
-                    print("to path" , dest)
+                    #print(File_Color+"from path" ,file_path , End_Color)
+                    #print(File_Color,"to path" , dest,End_Color)
                     backup.append({"old":str(file_path),"new":str(dest)})
                     shutil.move(file_path, dest) #moves file
         if preview:
             print("\033[1;38;5;209m"+"Potential Changes displayed successfully"+"\033[0m")
         else:
-            print("\033[1;38;5;209m"+"Sorting Completed !!"+"\033[0m")
+            if backup:
+                print("\033[1;38;5;209m"+"Sorting Completed !!"+"\033[0m")
+            else:
+                print("\033[1;38;5;209m"+"Nothing to sort!!"+"\033[0m")
     @staticmethod 
     def undosort(path): #defined the func to do the un sort
         #print(path) # test if path is recieved good
@@ -88,9 +91,9 @@ class Sorter:
                 try:
                     rm_path.rmdir() #deleting a folder only if it is empty which is why its out of the for loop that undoes the file
                 except OSError: #this was the specific error but still it worked even if i let FileNotFoundError to handle but that skips other folders that can deleted
-                    print("The folder ",rm_path,"is not empty to perform delete operation")
+                    print("\033[1;38;5;209m"+"The folder ",rm_path,"is not empty to perform delete operation"+"\033[0m")
         except json.decoder.JSONDecodeError: #error that is thrown if user modifies the json file by typing or overwriting in which i get bad paths and data
-            print("The changes.json file was illegaly modified and cannot restore data due to data inconsitency")
+            print("\033[1;38;5;209m"+"The changes.json file was illegaly modified and cannot restore data due to data inconsitency"+"\033[0m")
         except FileNotFoundError:
             print("\033[1;38;5;209m"+"Cannot Perform Undo. No changes has been found in the directory"+"\033[0m")
 
