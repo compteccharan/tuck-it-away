@@ -21,7 +21,7 @@ class Sorter:
             if fp2.is_dir() and deep:
                 try:
                     for fp3 in fp2.iterdir():
-                        if fp3.is_file() and fp3.name=='changes.json':  #same condition check so i dont actually move the changes.json file from a subdirectory into a dir again
+                        if fp3.is_file() and not fp3.name=='changes.json':  #same condition check so i dont actually move the changes.json file from a subdirectory into a dir again
                         # to the existing code i am gonna try to add if condition to put them in folders of their extensions ig or a for loop modification
                             ext=fp3.suffix.lower()
                             if ext in extension_dictionary.keys():
@@ -74,11 +74,11 @@ class Sorter:
                     for key in data: #so i have to now read the dictionary and get the old and new paths
                         print(key, data[key])
                     try:
-                        shutil.move(data['new'],data['old']) #moving them in reverse old -> new 
+                        shutil.move(data['new'],data['old']) #moving th-em in reverse old -> new 
                     except FileNotFoundError:
-                        print("\033[1;38;5;209m"+"File is either moved or deleted\n",data['new'] ,"or", data['old']+"\033[0m")
+                        print("\033[1;38;5;209m"+"File is either moved or deleted\n",data['new']+"\033[0m")
                     except PermissionError:
-                                print("\033[1;38;5;209m"+"Could not access one or more files in the directory:\n",data['new'] ,"or", data['old']+"\033[0m")
+                                print("\033[1;38;5;209m"+"Could not access one or more files in the directory:\n",data['new'] +"\033[0m")
             fp.unlink() #._delete() worked but it failed if changes.json was deleted by me ,so i am using a safer version unlink()
         except FileNotFoundError:
                                 print("\033[1;38;5;209m"+"Cannot Perform Undo. No changes has been found in the directory"+"\033[0m")
@@ -109,7 +109,8 @@ def main():
             if not preview:# i can only undo when changes are made so its when its not in prev mode
                 #i have to store this data and after askin around in hack club slack they recommended "json" which is supposedly useful for this
                 #i plan to store changes as a file to the path that was passed and check the same path for undoing changes so i need to read and write files ( i can use open)
-                with open(path/"changes.json","w+") as f:
+                if backup:
+                    with open(path/"changes.json","w") as f:
                         json.dump(backup,f) #since the test worked and i stored a list with a dictionary innit i am gonna store every content of backup list innit
                 #i am thinking it will call its own func like this
                 #Sorter.undosort()
