@@ -11,8 +11,9 @@ class Sorter:
         File_Color= "\033[38;5;223m"
         End_Color= "\033[0m"
         Line_Color= "\033[38;5;240m"
+        ignore_list=['.part','.crdownload','.tmp','.ini'] #files that needs to be ignored like configuration files and incomplete downloads ( it moved my movie.part file so learnt my lesson )
         for fp2 in path.iterdir():
-            if fp2.is_file() and not fp2.name=='changes.json': #condition to check so i dont actually move the changes.json file into a dir again
+            if fp2.is_file() and not fp2.name=='changes.json' and fp2.suffix.lower() not in ignore_list: #condition to check so i dont actually move the changes.json file into a dir again
                 ext=fp2.suffix.lower()
                 if ext in extension_dictionary.keys():
                     extension_dictionary[ext].append(fp2)
@@ -21,7 +22,7 @@ class Sorter:
             if fp2.is_dir() and deep:
                 try:
                     for fp3 in fp2.iterdir():
-                        if fp3.is_file() and not fp3.name=='changes.json':  #same condition check so i dont actually move the changes.json file from a subdirectory into a dir again
+                        if fp3.is_file() and not fp3.name=='changes.json' and fp3.suffix.lower() not in ignore_list:  #same condition check so i dont actually move the changes.json file from a subdirectory into a dir again
                         # to the existing code i am gonna try to add if condition to put them in folders of their extensions ig or a for loop modification
                             ext=fp3.suffix.lower()
                             if ext in extension_dictionary.keys():
@@ -31,25 +32,25 @@ class Sorter:
                 except PermissionError:
                     print(File_Color+ fp2.name +End_Color)
                     print("\033[1;38;5;209m"+"Could not access one or more files in the Dir"+"\033[0m")
-        for ext, path_as_string in extension_dictionary.items():    
-            move_to_test = path / (ext.lstrip(".") or "other")
+        for ext, files in extension_dictionary.items(): 
+            target_folder = path / (ext.lstrip(".") or "other")
             if preview:
                 printed=False
             else:    
-                move_to_test.mkdir(exist_ok=True)  # makes directory
-            for file_path in path_as_string:
+                target_folder.mkdir(exist_ok=True)  # makes directory
+            for file_path in files:
                 collide=0
-                if file_path.parent == move_to_test:
+                if file_path.parent == target_folder:
                     continue # now i can skip the files that are already in sorted folder ;)
                 if preview and not printed:
                     #adding color to make it poppppp - thinking of purple
-                    print(Dir_Color+move_to_test.name + "/" + End_Color) # code to just directories that are only to be sorted .
+                    print(Dir_Color+target_folder.name + "/" + End_Color) # code to just directories that are only to be sorted .
                     printed=True
-                dest= move_to_test / file_path.name
+                dest= target_folder / file_path.name
                 while dest.exists():
                     collide +=1
                     new_path=file_path.stem + f"({collide})" + file_path.suffix
-                    dest=move_to_test / new_path
+                    dest=target_folder / new_path
                 if preview:
                     print(Line_Color+"|--"+End_Color+" " + File_Color +dest.name+ End_Color) # code to just show how it looks
                 else:
@@ -67,28 +68,38 @@ class Sorter:
         #now to find the changes.json that gets stored in the path
         fp= path/ "changes.json" #locate the file sort places in the directory
         #print(fp) #verify file path
-        #now to read the file 
+        #now to read the file
+        delete_set=set() #created a set to store paths of folders that were made using mkdir while sorting
         try: #closign with try so i can handle nasty file deleted or moved or just not present 
             with open(fp,'r') as f: #readin the file 
                 for data in json.load(f):
-                    for key in data: #so i have to now read the dictionary and get the old and new paths
-                        print(key, data[key])
+                    #for key in data: #so i have to now read the dictionary and get the old and new paths
+                        #print(key, data[key])
                     try:
                         shutil.move(data['new'],data['old']) #moving th-em in reverse old -> new 
+                        delete_set.add(Path(data['new']).parent) #storing the folder names to the set , to avoid storing duplicate names for 10 png files in png folder
                     except FileNotFoundError:
                         print("\033[1;38;5;209m"+"File is either moved or deleted\n",data['new']+"\033[0m")
                     except PermissionError:
-                                print("\033[1;38;5;209m"+"Could not access one or more files in the directory:\n",data['new'] +"\033[0m")
+                        print("\033[1;38;5;209m"+"Could not access one or more files in the directory:\n",data['new'] +"\033[0m")
             fp.unlink() #._delete() worked but it failed if changes.json was deleted by me ,so i am using a safer version unlink()
+            for rm_path in delete_set: #iterating through folder paths
+                #print(rm_path) #debug
+                try:
+                    rm_path.rmdir() #deleting a folder only if it is empty which is why its out of the for loop that undoes the file
+                except OSError: #this was the specific error but still it worked even if i let FileNotFoundError to handle but that skips other folders that can deleted
+                    print("The folder ",rm_path,"is not empty to perform delete operation")
+        except json.decoder.JSONDecodeError: #error that is thrown if user modifies the json file by typing or overwriting in which i get bad paths and data
+            print("The changes.json file was illegaly modified and cannot restore data due to data inconsitency")
         except FileNotFoundError:
-                                print("\033[1;38;5;209m"+"Cannot Perform Undo. No changes has been found in the directory"+"\033[0m")
+            print("\033[1;38;5;209m"+"Cannot Perform Undo. No changes has been found in the directory"+"\033[0m")
 
 def main():
     parser= argparse.ArgumentParser(prog="tuck-it-away",description="this script takes 1 argument 'path' and sorts all the files of a parent folder into subfolders of their appropriate extensions like png, txt , and mp3.")
     parser.add_argument("path",help="what directory u want to sort - enter the full path like C:/Users/....") #breaks when i tried to enter relative path like downloads when lauching from subfolder or  parent folder... (idk how to fix so later !)
     parser.add_argument("--preview", action="store_true",help=" just check how things will change without doing the actual sorting") # plan to give users a preview of how they get stored after sorting before the changes are actually done (yet to research how to make a follow up to execute the sorting if the user feels the preview is acceptable _0)
     #29/12, earlier it always dug into every subfolder and pulled out stuff like my kali vm files and readmes from project folders (and saw my password.csv lol) , now it only does that if u pass --deep
-    parser.add_argument("--deep",action="store_true",help="one folder level deep")
+    parser.add_argument("--deep",action="store_true",help="fetches files one subfolder level deep from the specified path like /folder/file.ext can be accessed")
     #adding command for undo 
     parser.add_argument("--undo",action="store_true",help="Pass this along with path if you want to undo the changes done in the directory ( it wont affect new files thate appeared after the previous sort)")
     #made a specific command for the terminals ig 
@@ -100,7 +111,7 @@ def main():
     #print(preview)
     #print(path)
     if path.is_dir():
-        print("\033[1;38;5;214m"+"Yokoso ! Welcome to the amazing one in a lifetime filesorter with no going back :)\n"+"\033[0m")
+        print("\033[1;38;5;214m"+"Yokoso ! Welcome to the amazing filesorter with going back for just the recent sort :)\n"+"\033[0m")
         extension_dictionary={}
         backup=[]
         if not undo:
